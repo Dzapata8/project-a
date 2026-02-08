@@ -241,8 +241,8 @@
             }, 5000);
         }
 
-        // Botón No que se mueve (siempre visible)
-        noBtn.addEventListener('mouseover', function() {
+        // Función para mover el botón No
+        function moveNoButton() {
             const container = document.querySelector('.buttons-container');
             const containerRect = container.getBoundingClientRect();
             
@@ -254,6 +254,17 @@
             
             noBtn.style.left = randomX + 'px';
             noBtn.style.top = randomY + 'px';
+        }
+
+        // Botón No que se mueve (funciona en computadora y celular)
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            moveNoButton();
+        });
+        noBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            moveNoButton();
         });
 
         // Botón Sí
